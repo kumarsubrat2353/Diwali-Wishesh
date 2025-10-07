@@ -1,0 +1,280 @@
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'cdb0dffe099cd59f804fc6d8ae21b508',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/cdb0dffe099cd59f804fc6d8ae21b508/invoke.js"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali!</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif; /* A more traditional font */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(to top, #ffe0b2, #fff3e0); /* Soft golden gradient */
+            color: #4CAF50; /* A pleasant green for text */
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden; /* Prevent horizontal scroll from fireworks */
+            position: relative; /* For fireworks */
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+            padding: 30px;
+            border-radius: 15px; /* Softer rounded corners */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 215, 0, 0.5); /* Enhanced shadow with gold glow */
+            max-width: 550px;
+            width: 100%;
+            border: 2px solid #FFD700; /* Golden border */
+            position: relative;
+            z-index: 10; /* Ensure container is above fireworks */
+        }
+        img {
+            max-width: 90%; /* Slightly smaller for better padding */
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 25px; /* More space below image */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #FFD700; /* Subtle gold border for image */
+        }
+        h1 {
+            color: #d44900; /* Deep orange/red for greeting */
+            font-size: 2.5em; /* Larger greeting */
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        p {
+            color: #6a6a6a; /* Softer grey for paragraphs */
+            margin-bottom: 25px;
+            font-size: 1.1em;
+        }
+        input[type="text"] {
+            width: calc(100% - 22px);
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #FFD700; /* Gold border for input */
+            border-radius: 8px;
+            font-size: 17px;
+            background-color: #fffaf0; /* Light cream background */
+            color: #333;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px; /* Space between buttons */
+            margin-top: 20px;
+        }
+        button {
+            background-color: #ff9800; /* Orange button */
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 17px;
+            transition: background-color 0.3s ease, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            flex-grow: 1; /* Allow buttons to grow */
+            max-width: 200px; /* Limit max width */
+        }
+        button:hover {
+            background-color: #e68900;
+            transform: translateY(-2px); /* Slight lift on hover */
+        }
+        #whatsappShareButton {
+            background-color: #25D366; /* WhatsApp green */
+        }
+        #whatsappShareButton:hover {
+            background-color: #1DA851;
+        }
+
+        #shareLinkContainer {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #fffde7; /* Lighter cream */
+            border: 1px solid #FFECB3; /* Lighter gold border */
+            border-radius: 10px;
+            display: none; /* Initially hidden */
+        }
+        #shareLinkInput {
+            width: calc(100% - 22px);
+            padding: 12px;
+            border: 1px solid #FFD700;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: copy;
+            background-color: #fefefe;
+            color: #333;
+            margin-bottom: 15px; /* Space below input */
+        }
+        #copyButton {
+            background-color: #00bcd4; /* Cyan for copy button */
+        }
+        #copyButton:hover {
+            background-color: #00acc1;
+        }
+
+        /* Fireworks styles */
+        .firework {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(white 0%, yellow 30%, orange 60%, red 100%);
+            border-radius: 50%;
+            animation: fireworkExplode 1s forwards;
+            opacity: 0;
+            z-index: 5; /* Below container */
+        }
+
+        @keyframes fireworkExplode {
+            0% { transform: scale(0); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; filter: blur(5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img id="laxmiGif" src="Laxmi.gif" alt="Laxmi Mata GIF">
+        
+        <h1 id="greetingMessage"></h1>
+
+        <div id="initialInput">
+            <p>अपना नाम लिखें और एक शुभकामना लिंक बनाएं:</p>
+            <input type="text" id="userName" placeholder="आपका नाम">
+            <div class="button-group">
+                <button onclick="generateLink()">लिंक बनाएं</button>
+            </div>
+        </div>
+
+        <div id="shareLinkContainer">
+            <p>यह लिंक शेयर करें:</p>
+            <input type="text" id="shareLinkInput" readonly>
+            <div class="button-group">
+                <button id="copyButton" onclick="copyLink()">लिंक कॉपी करें</button>
+                <button id="whatsappShareButton" onclick="shareOnWhatsApp()">WhatsApp पर शेयर करें</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let generatedShareLink = ''; // To store the generated link globally
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('from');
+            const greetingMessage = document.getElementById('greetingMessage');
+            const initialInput = document.getElementById('initialInput');
+            const laxmiGif = document.getElementById('laxmiGif');
+
+            if (senderName) {
+                greetingMessage.innerHTML = `Happy Diwali! From ${senderName}`;
+                initialInput.style.display = 'block'; // Show input for receiver
+                laxmiGif.style.display = 'block'; // Ensure GIF is shown
+                createFireworks(); // Trigger fireworks when a name is present
+            } else {
+                greetingMessage.innerHTML = 'Happy Diwali!';
+                initialInput.style.display = 'block'; // Show input for sender
+                laxmiGif.style.display = 'block'; // Ensure GIF is shown
+            }
+        });
+
+        function generateLink() {
+            const userName = document.getElementById('userName').value;
+            if (userName) {
+                const baseUrl = window.location.origin + window.location.pathname;
+                generatedShareLink = `${baseUrl}?from=${encodeURIComponent(userName)}`; // Store the link
+                
+                document.getElementById('shareLinkInput').value = generatedShareLink;
+                document.getElementById('shareLinkContainer').style.display = 'block';
+                document.getElementById('initialInput').style.display = 'none'; // Hide input after generating link
+                document.getElementById('greetingMessage').innerHTML = `Happy Diwali! From ${userName}`;
+                createFireworks(); // Trigger fireworks when a name is present
+            } else {
+                alert('कृपया अपना नाम दर्ज करें!');
+            }
+        }
+
+        function copyLink() {
+            const shareLinkInput = document.getElementById('shareLinkInput');
+            shareLinkInput.select();
+            shareLinkInput.setSelectionRange(0, 99999); // For mobile devices
+
+            navigator.clipboard.writeText(shareLinkInput.value)
+                .then(() => {
+                    alert('लिंक कॉपी हो गया है!');
+                })
+                .catch(err => {
+                    console.error('लिंक कॉपी करने में त्रुटि: ', err);
+                    alert('लिंक कॉपी करने में विफल रहा. कृपया मैन्युअल रूप से कॉपी करें।');
+                });
+        }
+
+        function shareOnWhatsApp() {
+            if (generatedShareLink) {
+                const userName = document.getElementById('userName').value;
+                const message = `आपको और आपके परिवार को दिवाली की हार्दिक शुभकामनाएँ! ${userName} की ओर से एक खास दिवाली संदेश देखने के लिए इस लिंक पर क्लिक करें: ${generatedShareLink}`;
+                
+                // For desktop and mobile with WhatsApp installed
+                window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+            } else {
+                alert('कृपया पहले लिंक बनाएं!');
+            }
+        }
+
+        // Fireworks function (unchanged)
+        function createFireworks() {
+            const numFireworks = 15; // Number of fireworks
+            for (let i = 0; i < numFireworks; i++) {
+                const firework = document.createElement('div');
+                firework.classList.add('firework');
+                
+                // Random position
+                firework.style.left = `${Math.random() * 100}vw`;
+                firework.style.top = `${Math.random() * 100}vh`;
+
+                // Random delay for a staggered effect
+                firework.style.animationDelay = `${Math.random() * 0.5}s`; 
+                document.body.appendChild(firework);
+
+                // Remove after animation to prevent DOM clutter
+                firework.addEventListener('animationend', () => {
+                    firework.remove();
+                });
+            }
+        }
+    </script>
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'cdb0dffe099cd59f804fc6d8ae21b508',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/cdb0dffe099cd59f804fc6d8ae21b508/invoke.js"></script>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'cdb0dffe099cd59f804fc6d8ae21b508',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/cdb0dffe099cd59f804fc6d8ae21b508/invoke.js"></script>
